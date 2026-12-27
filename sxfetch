@@ -4,30 +4,29 @@
 # LICENSE: BSD 2-Clause License <https://opensource.org/license/bsd-2-clause>
 
 export LC_ALL=C
-. /etc/os-release
 
-OS="$NAME"
 KERNEL="$(uname -sr)"
+ARCH="$(uname -m)"
 UPTIME="$(uptime | awk '{ print $3 }' | tr -d ',')"
-SHELL_I="$(basename $SHELL)"
-BOLD="\033[1m"
-YELLOW="\033[33m"
-RESET="\033[0m"
-INFO="${RESET}${BOLD}"
-
+RESET=$'\033[0m'
 if [[ $(uname -s) == "Linux" ]]; then
-        LINE1="    .--.     "
-        LINE2="   |o${YELLOW}_${RESET}o |    "
-        LINE3="   |${YELLOW}:_/${RESET} |    "
-        LINE4="  //   \ \\   "
-        LINE5=" (|     | )  "
-        LINE6="/'\\.${YELLOW}_ _${RESET}./'\\  "
-        LINE7="${YELLOW}\\___)=(___/${RESET}  "
+        COLOR=$'\033[1m'
+        . /etc/os-release ; OS="$NAME"
+elif [[ $(uname -s) == "Darwin" ]]; then
+        COLOR=$'\033[1;93m'
+        OS="$(sw_vers -productName) $(sw_vers -productVersion)"
+elif [[ $(uname -s) == "FreeBSD" ]]; then
+        COLOR=$'\033[1;91m'
+        OS="$(uname -s)"
 fi
 
-printf "${LINE1} ${INFO}OS:${RESET} ${OS}\n"
-printf "${LINE2} ${INFO}KERNEL:${RESET} ${KERNEL}\n"
-printf "${LINE3} ${INFO}UPTIME:${RESET} ${UPTIME}\n"
-printf "${LINE4} ${INFO}SHELL:${RESET} ${SHELL_I}\n"
-printf "${LINE5} ${INFO}LANG:${RESET} ${LANG}\n"
-printf "${LINE6}\n${LINE7}\n\n"
+
+cat <<EOF
+${COLOR}os${RESET}      $OS
+${COLOR}kernel${RESET}  $KERNEL
+${COLOR}arch${RESET}    $ARCH      
+${COLOR}uptime${RESET}  $UPTIME
+${COLOR}shell${RESET}   $SHELL
+${COLOR}lang${RESET}    $LANG
+
+EOF

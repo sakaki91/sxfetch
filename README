@@ -1,13 +1,12 @@
 sxfetch - a small system information utility for Linux systems.
 ===============================================================
-
-    .--.      OS: CachyOS Linux
-   |o_o |     KERNEL: Linux 7.4.0-3-cachyos
-   |:_/ |     UPTIME: 4:23
-  //   \ \    SHELL: bash
- (|     | )   LANG: pt_BR.UTF-8
-/'\._ _./'\  
-\___)=(___/  
+ 
+os      CachyOS Linux
+kernel  Linux 7.4.0-6-cachyos
+arch    x86_64      
+uptime  6:53
+shell   /bin/bash
+lang    pt_BR.UTF-8
 
 How to install?
 ---------------
