@@ -4,38 +4,30 @@
 # LICENSE: BSD 2-Clause License <https://opensource.org/license/bsd-2-clause>
 
 export LC_ALL=C
-. /etc/os-release ; OS="$NAME"
-KERNEL="$(awk '{ print $1, $3 }' /proc/version)"
-UPTIME="$(uptime -p | awk -F 'up ' '{ print $2 ; exit }')"
-SHELL_I="$SHELL"
-CPU_MODEL="$(lscpu | awk -F ': ' '/Model name:/ { print $2 ; exit }' | xargs)"
-CPU_CORES="$(lscpu | awk -F ': ' '/^CPU\(s\):/ { print $2 }' | xargs)"
-TOTAL_RAM="$(awk '/MemTotal/ { printf "%.0f\n", $2 / 1024}' /proc/meminfo)"
-TOTAL_SWAP="$(awk '/SwapTotal/ { printf "%.0f\n", $2 / 1024}' /proc/meminfo)"
-USED_RAM="$(($TOTAL_RAM-$(awk '/MemAvailable/ { printf "%.0f\n", $2 / 1024}' /proc/meminfo)))"
-USED_SWAP="$(($TOTAL_SWAP-$(awk '/SwapFree/ { printf "%.0f\n", $2 / 1024}' /proc/meminfo)))"
+. /etc/os-release
 
+OS="$NAME"
+KERNEL="$(uname -sr)"
+UPTIME="$(uptime | awk '{ print $3 }' | tr -d ',')"
+SHELL_I="$(basename $SHELL)"
 BOLD="\033[1m"
 YELLOW="\033[33m"
 RESET="\033[0m"
 INFO="${RESET}${BOLD}"
 
-LINE1="    .--.     "
-LINE2="   |o${YELLOW}_${RESET}o |    "
-LINE3="   |${YELLOW}:_/${RESET} |    "
-LINE4="  //   \ \\   "
-LINE5=" (|     | )  "
-LINE6="/'\\.${YELLOW}_ _${RESET}./'\\  "
-LINE7="${YELLOW}\\___)=(___/${RESET}  "
+if [[ $(uname -s) == "Linux" ]]; then
+        LINE1="    .--.     "
+        LINE2="   |o${YELLOW}_${RESET}o |    "
+        LINE3="   |${YELLOW}:_/${RESET} |    "
+        LINE4="  //   \ \\   "
+        LINE5=" (|     | )  "
+        LINE6="/'\\.${YELLOW}_ _${RESET}./'\\  "
+        LINE7="${YELLOW}\\___)=(___/${RESET}  "
+fi
 
 printf "${LINE1} ${INFO}OS:${RESET} ${OS}\n"
 printf "${LINE2} ${INFO}KERNEL:${RESET} ${KERNEL}\n"
 printf "${LINE3} ${INFO}UPTIME:${RESET} ${UPTIME}\n"
 printf "${LINE4} ${INFO}SHELL:${RESET} ${SHELL_I}\n"
-printf "${LINE5} ${INFO}CPU:${RESET} ${CPU_MODEL} (${CPU_CORES})\n"
-printf "${LINE6} ${INFO}RAM:${RESET} ${USED_RAM} MiB / ${TOTAL_RAM} MiB\n"
-if [[ $SWAP != 0 ]]; then
-    printf "${LINE7} ${INFO}SWAP:${RESET} ${USED_SWAP} MiB / ${TOTAL_SWAP} MiB\n\n"
-else
-    printf "${LINE7} ${INFO}SWAP:${RESET} Disabled\n\n"
-fi
+printf "${LINE5} ${INFO}LANG:${RESET} ${LANG}\n"
+printf "${LINE6}\n${LINE7}\n\n"
