@@ -1,20 +1,17 @@
-> sxfetch - a small system information utility for Linux systems.
-=================================================================
+sxfetch - a small system information utility for Linux systems.
+===============================================================
 
-$ 
-    .--.      OS: Arch Linux
-   |o_o |     KERNEL: Linux 7.2.4-zen2-1-zen
-   |:_/ |     UPTIME: 9 hours, 6 minutes
-  //   \ \    SHELL: /usr/bin/bash
- (|     | )   CPU: Intel(R) Core(TM) i5-4590 CPU @ 3.30GHz (4)
-/'\._ _./'\   RAM: 8050 MiB / 15936 MiB
-\___)=(___/   SWAP: Disabled
+    .--.      OS: CachyOS Linux
+   |o_o |     KERNEL: Linux 7.4.0-3-cachyos
+   |:_/ |     UPTIME: 4:23
+  //   \ \    SHELL: bash
+ (|     | )   LANG: pt_BR.UTF-8
+/'\._ _./'\  
+\___)=(___/  
 
-$ 
+How to install?
+---------------
 
-> How to install?
------------------
-
-    > git clone https://github.com/sakaki91/sxfetch
-    > cd sxfetch
-    > sudo cp sxfetch /usr/local/bin
+    $ git clone https://github.com/sakaki91/sxfetch
+    $ cd sxfetch
+    $ sudo cp sxfetch /usr/local/bin
