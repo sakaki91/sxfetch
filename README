@@ -1,12 +1,12 @@
-sxfetch - a small system information utility for Linux systems.
-===============================================================
- 
-os      macOS 11.7.4
-kernel  Darwin 20.6.0
-arch    x86_64      
-uptime  1:2
-shell   /bin/bash
-lang    en_US.UTF-8
+sxfetch.
+========
+                          
+  os      macOS 11.7.4   
+  kernel  Darwin 20.6.0  
+  arch    x86_64         
+  uptime  1:2            
+  shell   /bin/bash      
+  lang    en_US.UTF-8    
 
 How to install?
 ---------------
