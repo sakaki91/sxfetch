@@ -1,4 +1,4 @@
-#!/bin/env bash
+#!/bin/bash
 
 # Copyright (C) by Sakaki, 2026.
 # LICENSE: BSD 2-Clause License <https://opensource.org/license/bsd-2-clause>
@@ -8,25 +8,43 @@ export LC_ALL=C
 KERNEL="$(uname -sr)"
 ARCH="$(uname -m)"
 UPTIME="$(uptime | awk '{ print $3 }' | tr -d ',')"
+INITSYS="$(ps -p 1 -o ucomm=)"
+RAM_TOTAL="$(free --mega | grep ^Mem | awk '{ print $2 }')MiB"
+COLOR=$'\033[1;93m'
 RESET=$'\033[0m'
+
+function packageManager(){
+        if [[ $(command -v apk) ]]; then
+                PKGS="$(apk info | wc -l)"
+        elif [[ $(command -v apt) ]]; then
+                PKGS="$(dpkg-query -f '.\n' -W | wc -l)"
+        elif [[ $(command -v dnf) ]]; then
+                PKGS="$(rpm -qa | wc -l)"
+        elif [[ $(command -v pacman) ]]; then
+                PKGS="$(pacman -Q | wc -l)"
+        else
+                PKGS="unknown"
+        fi
+}
+
 if [[ $(uname -s) == "Linux" ]]; then
-        COLOR=$'\033[1m'
         . /etc/os-release ; OS="$NAME"
+        packageManager
 elif [[ $(uname -s) == "Darwin" ]]; then
-        COLOR=$'\033[1;93m'
         OS="$(sw_vers -productName) $(sw_vers -productVersion)"
 elif [[ $(uname -s) == "FreeBSD" ]]; then
-        COLOR=$'\033[1;91m'
         OS="$(uname -s)"
 fi
-
 
 cat <<EOF
 ${COLOR}os${RESET}      $OS
 ${COLOR}kernel${RESET}  $KERNEL
-${COLOR}arch${RESET}    $ARCH      
+${COLOR}arch${RESET}    $ARCH
+${COLOR}pkgs${RESET}    $PKGS
 ${COLOR}uptime${RESET}  $UPTIME
 ${COLOR}shell${RESET}   $SHELL
+${COLOR}ram${RESET}     $RAM_TOTAL
 ${COLOR}lang${RESET}    $LANG
+${COLOR}initsys${RESET} $INITSYS
 
 EOF
